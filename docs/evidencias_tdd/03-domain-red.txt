@@ -37,9 +37,9 @@ __________________ test_filtros_combinados_e_rateios_isolados __________________
         records = [{"id": "U1", "nome": "UC Sul", "endereco": "Rua Ivete", "status": "Ativo", "cooperado_id": "C1"}, {"id": "U2", "nome": "UC Norte", "endereco": "Rua A", "status": "Inativo", "cooperado_id": "C2"}]
 >       assert [r["id"] for r in uc.filter_records(records, "ivete", "Ativo", "C1")] == ["U1"]
 E       AssertionError: assert [] == ['U1']
-E         
+E
 E         Right contains one more item: 'U1'
-E         
+E
 E         Full diff: (-: missing in left side, +: extra in left side)
 E         + []
 E         - [
@@ -81,9 +81,9 @@ ____________ test_pesquisa_por_nome_cnpj_status_e_auditoria_status _____________
         rows = [{"id": "1", "razao_social": "Energisa PB", "cnpj": "08.823.111/0001-90", "status": "Ativo"}, {"id": "2", "razao_social": "Neoenergia", "cnpj": "08.823.555/0001-10", "status": "Inativo"}]
 >       assert [r["id"] for r in oe.filter_records(rows, "energisa", "Ativo")] == ["1"]
 E       AssertionError: assert [] == ['1']
-E         
+E
 E         Right contains one more item: '1'
-E         
+E
 E         Full diff: (-: missing in left side, +: extra in left side)
 E         + []
 E         - [
@@ -112,9 +112,9 @@ __________ test_pesquisa_por_nome_cnpj_status_e_historico_os_isolado ___________
         rows = [{"id": "P1", "razao_social": "Solar Manutenções", "cnpj": "12.345.678/0001-00", "status": "Ativo"}, {"id": "P2", "razao_social": "Elétrica", "cnpj": "11.111.111/0001-11", "status": "Inativo"}]
 >       assert [r["id"] for r in ps.filter_records(rows, "solar", "Ativo")] == ["P1"]
 E       AssertionError: assert [] == ['P1']
-E         
+E
 E         Right contains one more item: 'P1'
-E         
+E
 E         Full diff: (-: missing in left side, +: extra in left side)
 E         + []
 E         - [
