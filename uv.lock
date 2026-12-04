@@ -36,19 +36,20 @@ test = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "pytest" },
     { name = "selenium" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "flask", specifier = ">=3.0,<4" },
-    { name = "pytest", marker = "extra == 'test'", specifier = ">=8,<9" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8,<10" },
     { name = "selenium", marker = "extra == 'test'", specifier = ">=4.20,<5" },
 ]
 provides-extras = ["test"]
 
 [package.metadata.requires-dev]
-dev = [{ name = "selenium", specifier = ">=4.52.0" }]
+dev = [{ name = "pytest", specifier = ">=8,<10" }, { name = "selenium", specifier = ">=4.20,<5" }]
 
 [[package]]
 name = "certifi"
