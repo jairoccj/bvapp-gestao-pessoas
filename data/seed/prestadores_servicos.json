@@ -1,0 +1,22 @@
+[
+  {
+    "id": "PS1",
+    "cnpj": "12.345.678/0001-00",
+    "razao_social": "Solar Manutenções LTDA",
+    "telefone": "(83) 3333-1111",
+    "email": "atendimento@solarmaint.com",
+    "endereco": "Av. Brasil, 500",
+    "site": "https://www.solarmaint.com",
+    "chave_pix": "12345678000100",
+    "status": "Ativo"
+  },
+  {
+    "id": "PS2",
+    "cnpj": "23.456.789/0001-11",
+    "razao_social": "Elétrica Nordeste",
+    "telefone": "(83) 3222-2222",
+    "email": "contato@eletricanordeste.com",
+    "endereco": "Rua A, 10",
+    "status": "Inativo"
+  }
+]

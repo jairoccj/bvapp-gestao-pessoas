@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R1",
+    "uc_id": "UC1",
+    "usina": "Usina Sol I",
+    "percentual": 60,
+    "inicio": "2026-01-01",
+    "fim": "",
+    "status": "Ativo"
+  },
+  {
+    "id": "R2",
+    "uc_id": "UC2",
+    "usina": "Usina Sol II",
+    "percentual": 40,
+    "inicio": "2026-01-01",
+    "fim": "",
+    "status": "Ativo"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "C1",
+    "nome": "Walmeran Trindade",
+    "status": "Ativo"
+  },
+  {
+    "id": "C2",
+    "nome": "Nadja Nóbrega",
+    "status": "Ativo"
+  },
+  {
+    "id": "C3",
+    "nome": "Carlos Eduardo",
+    "status": "Inativo"
+  }
+]

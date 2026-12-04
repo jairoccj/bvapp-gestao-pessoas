@@ -1,0 +1,20 @@
+[
+  {
+    "id": "UC1",
+    "codigo_conta": "UC-100239",
+    "nome": "UC Sede Centro",
+    "endereco": "Rua das Trincheiras, 156",
+    "cooperado_id": "C1",
+    "cooperado_nome": "Walmeran Trindade",
+    "status": "Ativo"
+  },
+  {
+    "id": "UC2",
+    "codigo_conta": "UC-200400",
+    "nome": "UC Sul - 2004",
+    "endereco": "Rua Ivete de Oliveira Cardoso, 18",
+    "cooperado_id": "C2",
+    "cooperado_nome": "Nadja Nóbrega",
+    "status": "Ativo"
+  }
+]

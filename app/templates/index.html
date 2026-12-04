@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% set title='BVApp — Gestão de Pessoas' %}{% block content %}
+<h1>Gestão de Entidades</h1><p>Selecione um módulo para consultar e manter os cadastros.</p>
+<form method="post" class="user-picker"><label for="usuario">Usuário ativo</label><select name="usuario" id="usuario" data-testid="usuario-ativo"><option value="{{ active_user }}">{{ active_user }}</option><option value="gestor@bvapp.com.br">gestor@bvapp.com.br</option><option value="jairo_gestor">jairo_gestor</option><option value="jairo_admin">jairo_admin</option></select><button type="submit" data-testid="usar-usuario">Usar usuário</button></form>
+<section class="cards"><a href="/unidades-consumidoras/">Unidades Consumidoras</a><a href="/operadoras-energia/">Operadoras de Energia</a><a href="/prestadores-servicos/">Prestadores de Serviços</a></section>
+{% endblock %}

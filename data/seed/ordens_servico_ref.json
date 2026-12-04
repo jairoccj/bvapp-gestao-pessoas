@@ -1,0 +1,16 @@
+[
+  {
+    "id": "OS1",
+    "prestador_id": "PS1",
+    "numero": "OS-2026-001",
+    "status": "Concluída",
+    "data": "2026-01-10"
+  },
+  {
+    "id": "OS2",
+    "prestador_id": "PS2",
+    "numero": "OS-2026-002",
+    "status": "Aberta",
+    "data": "2026-01-12"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "OE1",
+    "razao_social": "Energisa PB Distribuidora",
+    "cnpj": "08.823.111/0001-90",
+    "telefone": "(83) 3218-0000",
+    "email": "contato@energisa.com.br",
+    "endereco": "BR 230 KM 12",
+    "site": "https://www.energisa.com.br",
+    "status": "Ativo"
+  },
+  {
+    "id": "OE2",
+    "razao_social": "Neoenergia Borborema",
+    "cnpj": "08.823.555/0001-10",
+    "telefone": "(83) 3333-0000",
+    "email": "contato@neoenergia.com.br",
+    "endereco": "Campina Grande",
+    "status": "Ativo"
+  }
+]

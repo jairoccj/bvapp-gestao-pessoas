@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title or 'BVApp — Gestão de Pessoas' }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><a href="{{ url_for('main.index') }}" class="brand">BVApp</a><nav><a href="/unidades-consumidoras/">Unidades Consumidoras</a><a href="/operadoras-energia/">Operadoras</a><a href="/prestadores-servicos/">Prestadores</a></nav><span>Usuário: {{ session.get('active_user', 'admin@bvapp.com.br') }}</span></header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="notice {{ category }}" data-testid="aviso-sucesso">{{ message }}</p>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+</body></html>

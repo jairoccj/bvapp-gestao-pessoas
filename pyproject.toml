@@ -5,13 +5,10 @@ requires-python = ">=3.11"
 dependencies = ["Flask>=3.0,<4"]
 
 [project.optional-dependencies]
-test = ["pytest>=8,<9", "selenium>=4.20,<5"]
-
-[tool.pytest.ini_options]
-testpaths = ["unit_tests", "functional_tests"]
-addopts = "--strict-markers -ra"
+test = ["pytest>=8,<10", "selenium>=4.20,<5"]
 
 [dependency-groups]
 dev = [
-    "selenium>=4.52.0",
+    "pytest>=8,<10",
+    "selenium>=4.20,<5",
 ]
