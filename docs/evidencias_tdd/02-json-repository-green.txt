@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+collecting ... collected 4 items
+
+unit_tests/test_json_repository.py::test_arquivo_ausente_retorna_lista_vazia PASSED [ 25%]
+unit_tests/test_json_repository.py::test_serializa_utf8_sem_escape_ascii PASSED [ 50%]
+unit_tests/test_json_repository.py::test_escrita_substitui_arquivo_atomically PASSED [ 75%]
+unit_tests/test_json_repository.py::test_json_invalido_levanta_erro_claro PASSED [100%]
+
+============================== 4 passed in 0.01s ===============================
+
+pytest_exit_code=0
