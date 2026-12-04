@@ -10,3 +10,8 @@ test = ["pytest>=8,<9", "selenium>=4.20,<5"]
 [tool.pytest.ini_options]
 testpaths = ["unit_tests", "functional_tests"]
 addopts = "--strict-markers -ra"
+
+[dependency-groups]
+dev = [
+    "selenium>=4.52.0",
+]
