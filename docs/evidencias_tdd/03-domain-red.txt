@@ -1,0 +1,147 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+collecting ... collected 8 items
+
+unit_tests/test_unidades_consumidoras.py::test_validacao_obrigatorios_cooperado_ativo_e_conta_unica FAILED [ 12%]
+unit_tests/test_unidades_consumidoras.py::test_filtros_combinados_e_rateios_isolados FAILED [ 25%]
+unit_tests/test_unidades_consumidoras.py::test_auditoria_edicao_status_e_exclusao_local FAILED [ 37%]
+unit_tests/test_operadoras_energia.py::test_cnpj_normalizado_unico_e_obrigatorios FAILED [ 50%]
+unit_tests/test_operadoras_energia.py::test_pesquisa_por_nome_cnpj_status_e_auditoria_status FAILED [ 62%]
+unit_tests/test_prestadores_servicos.py::test_campos_obrigatorios_e_cnpj_duplicado FAILED [ 75%]
+unit_tests/test_prestadores_servicos.py::test_pesquisa_por_nome_cnpj_status_e_historico_os_isolado FAILED [ 87%]
+unit_tests/test_prestadores_servicos.py::test_auditoria_edicao_status_e_exclusao_local FAILED [100%]
+
+=================================== FAILURES ===================================
+__________ test_validacao_obrigatorios_cooperado_ativo_e_conta_unica ___________
+
+    @pytest.mark.unit
+    @pytest.mark.ct002
+    def test_validacao_obrigatorios_cooperado_ativo_e_conta_unica():
+        item = {"id": "U1", "nome": "UC Centro", "codigo_conta": "M-1", "endereco": "Rua A", "cooperado_id": "C1"}
+        cooperados = [{"id": "C1", "status": "Ativo"}, {"id": "C2", "status": "Inativo"}]
+        assert uc.validate(item, [], cooperados) == []
+>       assert "nome" in uc.validate({**item, "nome": " "}, [], cooperados)
+E       AssertionError: assert 'nome' in []
+E        +  where [] = <function validate at 0x7428a18fea20>({'id': 'U1', 'nome': ' ', 'codigo_conta': 'M-1', 'endereco': 'Rua A', ...}, [], [{'id': 'C1', 'status': 'Ativo'}, {'id': 'C2', 'status': 'Inativo'}])
+E        +    where <function validate at 0x7428a18fea20> = uc.validate
+
+unit_tests/test_unidades_consumidoras.py:11: AssertionError
+__________________ test_filtros_combinados_e_rateios_isolados __________________
+
+    @pytest.mark.unit
+    @pytest.mark.ct003
+    def test_filtros_combinados_e_rateios_isolados():
+        records = [{"id": "U1", "nome": "UC Sul", "endereco": "Rua Ivete", "status": "Ativo", "cooperado_id": "C1"}, {"id": "U2", "nome": "UC Norte", "endereco": "Rua A", "status": "Inativo", "cooperado_id": "C2"}]
+>       assert [r["id"] for r in uc.filter_records(records, "ivete", "Ativo", "C1")] == ["U1"]
+E       AssertionError: assert [] == ['U1']
+E         
+E         Right contains one more item: 'U1'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'U1',
+E         - ]
+
+unit_tests/test_unidades_consumidoras.py:19: AssertionError
+________________ test_auditoria_edicao_status_e_exclusao_local _________________
+
+    @pytest.mark.unit
+    @pytest.mark.ct004
+    def test_auditoria_edicao_status_e_exclusao_local():
+        original = {"id": "U1", "codigo_conta": "M-1", "nome": "Antes"}
+        now, user = "2026-01-02T03:04:00+00:00", "gestor@bvapp.com.br"
+        edited = uc.update(original, {"nome": "Depois"}, now, user)
+>       assert edited["codigo_conta"] == "M-1" and edited["atualizado_em"] == now and edited["atualizado_por"] == user
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'codigo_conta'
+
+unit_tests/test_unidades_consumidoras.py:29: KeyError
+__________________ test_cnpj_normalizado_unico_e_obrigatorios __________________
+
+    @pytest.mark.unit
+    @pytest.mark.ct006
+    def test_cnpj_normalizado_unico_e_obrigatorios():
+        row = {"cnpj": "08.823.111/0001-90", "razao_social": "Energisa PB", "telefone": "83999990000", "email": "a@b.com", "endereco": "Rua A"}
+        assert oe.validate(row, []) == []
+>       assert "cnpj" in oe.validate(row, [{**row, "cnpj": "08823111000190"}])
+E       AssertionError: assert 'cnpj' in []
+E        +  where [] = <function validate at 0x7428a18ff740>({'cnpj': '08.823.111/0001-90', 'razao_social': 'Energisa PB', 'telefone': '83999990000', 'email': 'a@b.com', ...}, [{'cnpj': '08823111000190', 'razao_social': 'Energisa PB', 'telefone': '83999990000', 'email': 'a@b.com', ...}])
+E        +    where <function validate at 0x7428a18ff740> = oe.validate
+
+unit_tests/test_operadoras_energia.py:10: AssertionError
+____________ test_pesquisa_por_nome_cnpj_status_e_auditoria_status _____________
+
+    @pytest.mark.unit
+    @pytest.mark.ct007
+    def test_pesquisa_por_nome_cnpj_status_e_auditoria_status():
+        rows = [{"id": "1", "razao_social": "Energisa PB", "cnpj": "08.823.111/0001-90", "status": "Ativo"}, {"id": "2", "razao_social": "Neoenergia", "cnpj": "08.823.555/0001-10", "status": "Inativo"}]
+>       assert [r["id"] for r in oe.filter_records(rows, "energisa", "Ativo")] == ["1"]
+E       AssertionError: assert [] == ['1']
+E         
+E         Right contains one more item: '1'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     '1',
+E         - ]
+
+unit_tests/test_operadoras_energia.py:17: AssertionError
+__________________ test_campos_obrigatorios_e_cnpj_duplicado ___________________
+
+    @pytest.mark.unit
+    @pytest.mark.ct010
+    def test_campos_obrigatorios_e_cnpj_duplicado():
+        row = {"cnpj": "12.345.678/0001-00", "razao_social": "Solar", "telefone": "83999990000", "email": "a@b.com", "endereco": "Av Brasil"}
+        assert ps.validate(row, []) == []
+>       assert "cnpj" in ps.validate(row, [row])
+E       AssertionError: assert 'cnpj' in []
+E        +  where [] = <function validate at 0x7428a18ffb00>({'cnpj': '12.345.678/0001-00', 'razao_social': 'Solar', 'telefone': '83999990000', 'email': 'a@b.com', ...}, [{'cnpj': '12.345.678/0001-00', 'razao_social': 'Solar', 'telefone': '83999990000', 'email': 'a@b.com', ...}])
+E        +    where <function validate at 0x7428a18ffb00> = ps.validate
+
+unit_tests/test_prestadores_servicos.py:10: AssertionError
+__________ test_pesquisa_por_nome_cnpj_status_e_historico_os_isolado ___________
+
+    @pytest.mark.unit
+    @pytest.mark.ct011
+    def test_pesquisa_por_nome_cnpj_status_e_historico_os_isolado():
+        rows = [{"id": "P1", "razao_social": "Solar Manutenções", "cnpj": "12.345.678/0001-00", "status": "Ativo"}, {"id": "P2", "razao_social": "Elétrica", "cnpj": "11.111.111/0001-11", "status": "Inativo"}]
+>       assert [r["id"] for r in ps.filter_records(rows, "solar", "Ativo")] == ["P1"]
+E       AssertionError: assert [] == ['P1']
+E         
+E         Right contains one more item: 'P1'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     'P1',
+E         - ]
+
+unit_tests/test_prestadores_servicos.py:17: AssertionError
+________________ test_auditoria_edicao_status_e_exclusao_local _________________
+
+    @pytest.mark.unit
+    @pytest.mark.ct012
+    def test_auditoria_edicao_status_e_exclusao_local():
+        original = {"id": "P1", "cnpj": "12.345.678/0001-00", "razao_social": "Solar"}
+        now, user = "2026-01-02T03:04:00+00:00", "gestor@bvapp.com.br"
+        edited = ps.update(original, {"email": "novo@solar.com"}, now, user)
+>       assert edited["email"] == "novo@solar.com" and edited["atualizado_por"] == user
+               ^^^^^^^^^^^^^^^
+E       KeyError: 'email'
+
+unit_tests/test_prestadores_servicos.py:27: KeyError
+=========================== short test summary info ============================
+FAILED unit_tests/test_unidades_consumidoras.py::test_validacao_obrigatorios_cooperado_ativo_e_conta_unica
+FAILED unit_tests/test_unidades_consumidoras.py::test_filtros_combinados_e_rateios_isolados
+FAILED unit_tests/test_unidades_consumidoras.py::test_auditoria_edicao_status_e_exclusao_local
+FAILED unit_tests/test_operadoras_energia.py::test_cnpj_normalizado_unico_e_obrigatorios
+FAILED unit_tests/test_operadoras_energia.py::test_pesquisa_por_nome_cnpj_status_e_auditoria_status
+FAILED unit_tests/test_prestadores_servicos.py::test_campos_obrigatorios_e_cnpj_duplicado
+FAILED unit_tests/test_prestadores_servicos.py::test_pesquisa_por_nome_cnpj_status_e_historico_os_isolado
+FAILED unit_tests/test_prestadores_servicos.py::test_auditoria_edicao_status_e_exclusao_local
+============================== 8 failed in 0.06s ===============================
