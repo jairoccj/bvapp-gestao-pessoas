@@ -26,11 +26,15 @@ def test_inativacao_reativacao_e_auditoria_operadora(browser,base_url):
     WebDriverWait(browser,5).until(EC.alert_is_present()).accept()
     WebDriverWait(browser,5).until(EC.text_to_be_present_in_element((By.CSS_SELECTOR,'[data-testid="detalhe-status"]'),"Inativo"))
     assert "status_alterado_em" in browser.page_source and "jairo_admin" in browser.page_source
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (reativação)
     browser.find_element(By.CSS_SELECTOR,'[data-testid="alterar-status"]').click()
     WebDriverWait(browser,5).until(EC.alert_is_present()).accept()
     WebDriverWait(browser,5).until(EC.text_to_be_present_in_element((By.CSS_SELECTOR,'[data-testid="detalhe-status"]'),"Ativo"))
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (registro inexistente)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (preservar todos os dados da operadora)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # Energisa PB Distribuidora, jairo_admin, instante determinístico 2026-01-02T03:04:00+00:00.

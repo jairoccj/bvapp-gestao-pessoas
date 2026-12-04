@@ -29,10 +29,14 @@ def test_filtros_combinados_e_historico_de_rateios(browser,base_url):
     enter_detail(page)
     history=page.visible("historico").text
     assert "Usina Sol II" in history and "'usina': 'Usina Sol I'," not in history
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (busca sem correspondência)
     page.open("/unidades-consumidoras/?q=UC+Inexistente")
     assert page.visible("sem-registros").is_displayed()
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (nenhum resultado)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (filtros podem ser combinados)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # C2 Nadja Nóbrega, UC-200400, Rua Ivete; rateio Usina Sol II 40%.

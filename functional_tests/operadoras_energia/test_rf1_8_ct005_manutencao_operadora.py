@@ -32,8 +32,12 @@ def test_crud_operadora(browser,base_url):
     # 3 - Excluir logicamente. [A1]
     browser.find_element(By.CSS_SELECTOR,'[data-testid="excluir"]').click()
     WebDriverWait(browser,5).until(EC.alert_is_present()).accept()
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (exclusão lógica provisória)
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (detalhe ausente após exclusão)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (CNPJ exclusivo)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # Luz Paraíba S.A., 44.555.666/0001-77, (83) 3218-9000.

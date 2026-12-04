@@ -28,8 +28,12 @@ def test_validacao_prestador(browser,base_url,data_dir):
     assert page.visible("erro-campo-cnpj").is_displayed()
     rows=json.loads((data_dir/"prestadores_servicos.json").read_text(encoding="utf-8"))
     assert len([r for r in rows if r["cnpj"]=="12.345.678/0001-00"])==1
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (site e PIX opcionais)
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (obrigatório vazio)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (unicidade normalizada do CNPJ)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # Solar Manutenções, 12.345.678/0001-00; opcional PIX 12345678000100.

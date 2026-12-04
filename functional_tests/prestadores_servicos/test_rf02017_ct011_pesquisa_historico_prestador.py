@@ -25,10 +25,14 @@ def test_pesquisa_status_e_historico_os(browser,base_url):
     enter_detail(page)
     history=page.visible("historico").text
     assert "OS-2026-001" in history and "OS-2026-002" not in history
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (pesquisa por CNPJ)
     page.open("/prestadores-servicos/?q=12.345.678")
     assert "Solar Manutenções" in browser.page_source
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (sem resultados)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (histórico vinculado por prestador_id)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # Prestador PS1, OS-2026-001 concluída; OS-2026-002 pertence a PS2.

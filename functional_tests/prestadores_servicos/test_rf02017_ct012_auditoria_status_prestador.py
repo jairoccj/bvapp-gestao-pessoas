@@ -27,8 +27,12 @@ def test_atualizacao_e_status_com_auditoria(browser,base_url):
     browser.find_element(By.CSS_SELECTOR,'[data-testid="alterar-status"]').click(); WebDriverWait(browser,5).until(EC.alert_is_present()).accept()
     WebDriverWait(browser,5).until(EC.text_to_be_present_in_element((By.CSS_SELECTOR,'[data-testid="detalhe-status"]'),"Inativo"))
     assert "status_alterado_em" in browser.page_source and "status_alterado_por" in browser.page_source
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (reativação)
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (CNPJ pertencente a outro prestador)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (auditoria de edição e status)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # Solar Manutenções, novo_email@solarmaint.com, data fixa 2026-01-02, usuário gestor@bvapp.com.br.

@@ -28,8 +28,12 @@ def test_validacao_de_operadora(browser,base_url,data_dir):
     assert page.visible("campo-email").get_attribute("aria-invalid")=="true"
     rows=json.loads((data_dir/"operadoras_energia.json").read_text(encoding="utf-8"))
     assert all(row["cnpj"]!="45.555.666/0001-88" for row in rows)
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (edição preserva o próprio CNPJ)
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (obrigatório vazio)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (normalização dos dígitos do CNPJ)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # Neoenergia 08.823.555/0001-10; novo CNPJ 45.555.666/0001-88.

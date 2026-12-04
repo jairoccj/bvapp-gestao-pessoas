@@ -52,8 +52,10 @@ class BrowserPage:
     def activate_user(self, username):
         self.open("/")
         self.select("usuario-ativo", username)
-        self.click("usar-usuario")
-        self.wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, "header span"), username))
+        submit = self.visible("usar-usuario")
+        submit.click()
+        self.wait.until(EC.staleness_of(submit))
+        self.visible("usuario-ativo")
 
 
 def fill_form(page, values):

@@ -37,8 +37,12 @@ def test_validacoes_de_inclusao_uc(browser, base_url, data_dir):
     page.open("/unidades-consumidoras/novo")
     fill_form(page,{"nome":"UC Anexo","codigo_conta":"UC-8823","endereco":"Rua C","cooperado_id":"C1"})
     assert page.visible("aviso-sucesso").is_displayed()
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (cooperado inativo)
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (campo obrigatório vazio e conta duplicada)
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (um responsável por UC; reutilização permitida)
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # UC Parque, UC-8821, UC-8822, UC-8823; C1 ativo e C3 inativo.

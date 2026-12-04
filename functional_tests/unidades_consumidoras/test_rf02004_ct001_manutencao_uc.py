@@ -36,11 +36,15 @@ def test_crud_uc_com_exclusao_logica(browser, base_url, data_dir):
     WebDriverWait(browser,5).until(lambda driver: driver.current_url.endswith("/unidades-consumidoras/"))
     rows = json.loads((data_dir / "unidades_consumidoras.json").read_text(encoding="utf-8"))
     assert next(row for row in rows if row["codigo_conta"] == "UC-778899")["excluido"] is True
+    # ---------------------------------------------------------------
     # 🟠 [A1] - FLUXO ALTERNATIVO (exclusão lógica)
     # O registro fica persistido, mas deixa a listagem padrão.
+    # ---------------------------------------------------------------
     # 🔴 [E1] - FLUXO DE EXCEÇÃO (consulta após exclusão)
     # O registro excluído não aparece na pesquisa padrão.
+    # ---------------------------------------------------------------
     # 🟣 [RN1] - REGRA DE NEGÓCIO (conta contrato preservada)
     # A exclusão provisória mantém os dados anteriores para auditoria.
+    # ---------------------------------------------------------------
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
     # UC-778899, UC Sede Centro Expandida, Rua das Trincheiras, 156, cooperado C1.
