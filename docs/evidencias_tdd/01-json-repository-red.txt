@@ -1,0 +1,70 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+collecting ... collected 4 items
+
+unit_tests/test_json_repository.py::test_arquivo_ausente_retorna_lista_vazia PASSED [ 25%]
+unit_tests/test_json_repository.py::test_serializa_utf8_sem_escape_ascii FAILED [ 50%]
+unit_tests/test_json_repository.py::test_escrita_substitui_arquivo_atomically FAILED [ 75%]
+unit_tests/test_json_repository.py::test_json_invalido_levanta_erro_claro FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_serializa_utf8_sem_escape_ascii _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-jairoccj/pytest-1/test_serializa_utf8_sem_escape0')
+
+    @pytest.mark.unit
+    def test_serializa_utf8_sem_escape_ascii(tmp_path):
+        path = tmp_path / "dados.json"
+        repo = JsonRepository(path)
+        repo.save([{"nome": "Operação São João"}])
+>       assert path.exists(), "save deve criar o arquivo JSON"
+E       AssertionError: save deve criar o arquivo JSON
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/tmp/pytest-of-jairoccj/pytest-1/test_serializa_utf8_sem_escape0/dados.json').exists
+
+unit_tests/test_json_repository.py:16: AssertionError
+__________________ test_escrita_substitui_arquivo_atomically ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-jairoccj/pytest-1/test_escrita_substitui_arquivo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79b368cc88f0>
+
+    @pytest.mark.unit
+    def test_escrita_substitui_arquivo_atomically(tmp_path, monkeypatch):
+        path = tmp_path / "dados.json"
+        repo = JsonRepository(path)
+        chamadas = []
+        original = os.replace
+        def observar(origem, destino):
+            chamadas.append((origem, destino))
+            return original(origem, destino)
+        monkeypatch.setattr(os, "replace", observar)
+        repo.save([{"id": "1"}])
+>       assert len(chamadas) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+unit_tests/test_json_repository.py:31: AssertionError
+____________________ test_json_invalido_levanta_erro_claro _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-jairoccj/pytest-1/test_json_invalido_levanta_err0')
+
+    @pytest.mark.unit
+    def test_json_invalido_levanta_erro_claro(tmp_path):
+        path = tmp_path / "dados.json"
+        path.write_text("{ inválido", encoding="utf-8")
+>       with pytest.raises(ValueError, match="JSON inválido"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+unit_tests/test_json_repository.py:39: Failed
+=========================== short test summary info ============================
+FAILED unit_tests/test_json_repository.py::test_serializa_utf8_sem_escape_ascii
+FAILED unit_tests/test_json_repository.py::test_escrita_substitui_arquivo_atomically
+FAILED unit_tests/test_json_repository.py::test_json_invalido_levanta_erro_claro
+========================= 3 failed, 1 passed in 0.04s ==========================
+
+pytest_exit_code=1
