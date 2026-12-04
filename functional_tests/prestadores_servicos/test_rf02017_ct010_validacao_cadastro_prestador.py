@@ -1,39 +1,41 @@
-"""ID do Cenário: CT010
-Título: CT010 — Validação de cadastro de prestador
-Objetivo: Impedir obrigatórios vazios e CNPJ duplicado no cadastro.
-Requisitos Oficiais: RF02017
-Atores: Gestor / Operador de Cadastro
+'''ID do Cenário: CT010
+Título: Validação do cadastro de prestador
+Objetivo: Recusar endereço vazio, CNPJ duplicado e campos obrigatórios ausentes.
+Requisito Oficial: RF02017
+Ator: Operador de Cadastro
 Autor: Jairo Costa da Cunha Junior
-"""
-from pathlib import Path
+'''
 import json
 import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from functional_tests.support import BrowserPage, enter_detail, fill_form
+from functional_tests.support import clear_and_type, wait_visible
 
 @pytest.mark.ct010
-def test_validacao_prestador(browser,base_url,data_dir):
-    page=BrowserPage(browser,base_url)
+def test_validacoes_prestador(browser, base_url, data_dir):
     # 🟢 [FP] - FLUXO PRINCIPAL
-    # Pré-condição: Solar Manutenções está cadastrada.
-    # 1 - Bloquear endereço obrigatório vazio. [E1]
-    page.open("/prestadores-servicos/novo")
-    fill_form(page,{"cnpj":"34.567.890/0001-22","razao_social":"Novo Prestador","telefone":"83999990000","email":"novo@servico.com","endereco":"","site":"","chave_pix":""})
-    assert page.visible("campo-endereco").get_attribute("aria-invalid")=="true"
-    # 2 - Bloquear CNPJ repetido no cadastro. [RN1]
-    page.open("/prestadores-servicos/novo")
-    fill_form(page,{"cnpj":"12345678000100","razao_social":"Solar cópia","telefone":"83999990000","email":"copia@servico.com","endereco":"Rua B"})
-    assert page.visible("erro-campo-cnpj").is_displayed()
-    rows=json.loads((data_dir/"prestadores_servicos.json").read_text(encoding="utf-8"))
-    assert len([r for r in rows if r["cnpj"]=="12.345.678/0001-00"])==1
-    # ---------------------------------------------------------------
-    # 🟠 [A1] - FLUXO ALTERNATIVO (site e PIX opcionais)
-    # ---------------------------------------------------------------
-    # 🔴 [E1] - FLUXO DE EXCEÇÃO (obrigatório vazio)
-    # ---------------------------------------------------------------
-    # 🟣 [RN1] - REGRA DE NEGÓCIO (unicidade normalizada do CNPJ)
-    # ---------------------------------------------------------------
+    # Pré-condição: PS1 já utiliza CNPJ 12.345.678/0001-00; capturar JSON para comparar.
+    before = json.loads((data_dir / "prestadores_servicos.json").read_text(encoding="utf-8"))
+    # 1 - Enviar cadastro válido exceto endereço vazio e aguardar erro de validação.
+    browser.get(base_url + "/prestadores-servicos/novo")
+    for field, value in {"cnpj":"99.888.777/0001-11", "razao_social":"Solar Nova LTDA", "telefone":"(83) 3333-4444", "email":"contato@solarnova.com", "endereco":"", "site":"https://solarnova.com", "chave_pix":"finance@solarnova.com"}.items(): clear_and_type(browser, f'[data-testid="campo-{field}"]', value)
+    browser.find_element(By.CSS_SELECTOR, '[data-testid="salvar"]').click()
+    WebDriverWait(browser, 5).until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="erro-campo-endereco"]')))
+    assert wait_visible(browser, '[data-testid="campo-endereco"]').get_attribute("aria-invalid") == "true"
+    # 🟠 [A1] - FLUXO ALTERNATIVO (campos opcionais site e PIX)
+    # 2 - Submeter novo cadastro válido com os opcionais preenchidos.
+    browser.get(base_url + "/prestadores-servicos/novo")
+    for field, value in {"cnpj":"99.888.777/0001-11", "razao_social":"Solar Nova LTDA", "telefone":"(83) 3333-4444", "email":"contato@solarnova.com", "endereco":"Rua Solar, 10", "site":"https://solarnova.com", "chave_pix":"finance@solarnova.com"}.items(): clear_and_type(browser, f'[data-testid="campo-{field}"]', value)
+    browser.find_element(By.CSS_SELECTOR, '[data-testid="salvar"]').click()
+    WebDriverWait(browser, 5).until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="aviso-sucesso"]')))
+    # 🔴 [E1] - FLUXO DE EXCEÇÃO (CNPJ duplicado na inclusão)
+    # 3 - Usar o CNPJ de PS1 e verificar rejeição sem sobrescrever registros existentes.
+    browser.get(base_url + "/prestadores-servicos/novo")
+    for field, value in {"cnpj":"12.345.678/0001-00", "razao_social":"Duplicado", "telefone":"(83) 3333-0000", "email":"dup@solar.com", "endereco":"Rua Um"}.items(): clear_and_type(browser, f'[data-testid="campo-{field}"]', value)
+    browser.find_element(By.CSS_SELECTOR, '[data-testid="salvar"]').click()
+    WebDriverWait(browser, 5).until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="erro-campo-cnpj"]')))
+    assert next(r for r in json.loads((data_dir / "prestadores_servicos.json").read_text(encoding="utf-8")) if r["id"] == "PS1")["razao_social"] == next(r for r in before if r["id"] == "PS1")["razao_social"]
+    # 🟣 [RN1] - REGRA DE NEGÓCIO (CNPJ, razão, telefone, e-mail e endereço obrigatórios; site/PIX opcionais)
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
-    # Solar Manutenções, 12.345.678/0001-00; opcional PIX 12345678000100.
+    # CNPJ 99.888.777/0001-11 aceito; endereço vazio e CNPJ 12.345.678/0001-00 rejeitados.

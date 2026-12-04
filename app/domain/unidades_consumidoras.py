@@ -17,7 +17,7 @@ def validate(record, records=(), references=(), current_id=None):
 
 
 def filter_records(records, query="", status="", reference_id=""):
-    return filter_common(records, ("nome", "endereco"), query, status, reference_id)
+    return filter_common(records, ("codigo_conta", "nome", "endereco"), query, status, reference_id)
 
 
 def history_for(records, entity_id):

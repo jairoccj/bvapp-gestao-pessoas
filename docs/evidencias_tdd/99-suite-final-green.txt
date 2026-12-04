@@ -30,17 +30,17 @@ unit_tests/test_unidades_consumidoras.py::test_filtros_combinados_e_rateios_isol
 unit_tests/test_unidades_consumidoras.py::test_auditoria_edicao_status_e_exclusao_local PASSED [ 64%]
 functional_tests/operadoras_energia/test_rf1_8_ct005_manutencao_operadora.py::test_crud_operadora PASSED [ 67%]
 functional_tests/operadoras_energia/test_rf1_8_ct006_validacao_cnpj_operadora.py::test_validacao_de_operadora PASSED [ 70%]
-functional_tests/operadoras_energia/test_rf1_8_ct007_pesquisa_filtragem_operadora.py::test_pesquisa_e_filtro_operadora PASSED [ 73%]
-functional_tests/operadoras_energia/test_rf1_8_ct008_inativacao_operadora.py::test_inativacao_reativacao_e_auditoria_operadora PASSED [ 76%]
+functional_tests/operadoras_energia/test_rf1_8_ct007_pesquisa_filtragem_operadora.py::test_pesquisa_filtragem_operadoras PASSED [ 73%]
+functional_tests/operadoras_energia/test_rf1_8_ct008_inativacao_operadora.py::test_inativacao_operadora PASSED [ 76%]
 functional_tests/prestadores_servicos/test_rf02017_ct009_manutencao_prestador.py::test_crud_prestador_com_opcionais PASSED [ 79%]
-functional_tests/prestadores_servicos/test_rf02017_ct010_validacao_cadastro_prestador.py::test_validacao_prestador PASSED [ 82%]
-functional_tests/prestadores_servicos/test_rf02017_ct011_pesquisa_historico_prestador.py::test_pesquisa_status_e_historico_os PASSED [ 85%]
-functional_tests/prestadores_servicos/test_rf02017_ct012_auditoria_status_prestador.py::test_atualizacao_e_status_com_auditoria PASSED [ 88%]
+functional_tests/prestadores_servicos/test_rf02017_ct010_validacao_cadastro_prestador.py::test_validacoes_prestador PASSED [ 82%]
+functional_tests/prestadores_servicos/test_rf02017_ct011_pesquisa_historico_prestador.py::test_pesquisa_historico_prestador PASSED [ 85%]
+functional_tests/prestadores_servicos/test_rf02017_ct012_auditoria_status_prestador.py::test_atualizacao_auditoria_prestador PASSED [ 88%]
 functional_tests/unidades_consumidoras/test_rf02004_ct001_manutencao_uc.py::test_crud_uc_com_exclusao_logica PASSED [ 91%]
 functional_tests/unidades_consumidoras/test_rf02004_ct002_validacao_inclusao_uc.py::test_validacoes_de_inclusao_uc PASSED [ 94%]
-functional_tests/unidades_consumidoras/test_rf02006_ct003_pesquisa_filtragem_rateios_uc.py::test_filtros_combinados_e_historico_de_rateios PASSED [ 97%]
-functional_tests/unidades_consumidoras/test_rf02008_ct004_atualizacao_status_uc.py::test_edicao_status_e_auditoria_uc PASSED [100%]
+functional_tests/unidades_consumidoras/test_rf02006_ct003_pesquisa_filtragem_rateios_uc.py::test_pesquisa_filtragem_e_rateios_uc PASSED [ 97%]
+functional_tests/unidades_consumidoras/test_rf02008_ct004_atualizacao_status_uc.py::test_edicao_validacoes_e_auditoria_uc PASSED [100%]
 
-============================= 34 passed in 17.77s ==============================
+============================= 34 passed in 18.44s ==============================
 
 pytest_exit_code=0

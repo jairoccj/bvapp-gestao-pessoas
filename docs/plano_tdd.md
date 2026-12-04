@@ -12,4 +12,6 @@ Autor: Jairo Costa da Cunha Junior.
 | REFACTOR Selenium | `07-suite-refactor-attempt.txt` e `08-suite-refactor-attempt.txt` (falhas transitórias de espera/navegação; não são evidências RED) | `09-suite-refactor-green.txt` (34 aprovados) | `2af7d65` |
 | DOCS final | — | `99-suite-final-green.txt` | commit final desta documentação |
 
+Na consolidação final, os cenários CT001–CT012 passaram a estar integralmente comentados nos métodos Selenium correspondentes em `functional_tests/`; os arquivos separados em Markdown foram removidos.
+
 O histórico registra os ciclos realmente executados. A fase de interface não seguiu a ordem RED antes da implementação; as evidências não são apresentadas como se tivessem seguido. Não houve `amend`, rebase, squash ou push.

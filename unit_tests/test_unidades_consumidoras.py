@@ -15,8 +15,9 @@ def test_validacao_obrigatorios_cooperado_ativo_e_conta_unica():
 @pytest.mark.unit
 @pytest.mark.ct003
 def test_filtros_combinados_e_rateios_isolados():
-    records = [{"id": "U1", "nome": "UC Sul", "endereco": "Rua Ivete", "status": "Ativo", "cooperado_id": "C1"}, {"id": "U2", "nome": "UC Norte", "endereco": "Rua A", "status": "Inativo", "cooperado_id": "C2"}]
+    records = [{"id": "U1", "codigo_conta": "M-1", "nome": "UC Sul", "endereco": "Rua Ivete", "status": "Ativo", "cooperado_id": "C1"}, {"id": "U2", "codigo_conta": "N-2", "nome": "UC Norte", "endereco": "Rua A", "status": "Inativo", "cooperado_id": "C2"}]
     assert [r["id"] for r in uc.filter_records(records, "ivete", "Ativo", "C1")] == ["U1"]
+    assert [r["id"] for r in uc.filter_records(records, "M-1")] == ["U1"]
     rateios = [{"uc_id": "U1", "percentual": 60}, {"uc_id": "U2", "percentual": 40}]
     assert uc.history_for(rateios, "U1") == [rateios[0]]
 

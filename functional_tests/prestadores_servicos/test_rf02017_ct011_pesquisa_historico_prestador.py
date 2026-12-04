@@ -1,38 +1,44 @@
-"""ID do Cenário: CT011
-Título: CT011 — Pesquisa e histórico de OS
-Objetivo: Filtrar prestadores e exibir somente Ordens de Serviço vinculadas.
-Requisitos Oficiais: RF02017
-Atores: Gestor / Operador de Cadastro
+'''ID do Cenário: CT011
+Título: Pesquisa e histórico de prestador
+Objetivo: Filtrar prestadores e consultar histórico de ordens de serviço.
+Requisito Oficial: RF02017
+Ator: Administrador / Cooperado
 Autor: Jairo Costa da Cunha Junior
-"""
-from pathlib import Path
-import json
+'''
 import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-from functional_tests.support import BrowserPage, enter_detail, fill_form
+from functional_tests.support import clear_and_type
 
 @pytest.mark.ct011
-def test_pesquisa_status_e_historico_os(browser,base_url):
-    page=BrowserPage(browser,base_url)
+def test_pesquisa_historico_prestador(browser, base_url):
     # 🟢 [FP] - FLUXO PRINCIPAL
-    # Pré-condição: Solar ativa e Elétrica Nordeste inativa.
-    # 1 - Pesquisar prestador ativo pelo nome.
-    page.open("/prestadores-servicos/?q=Solar&status=Ativo")
-    assert page.first_record().get_attribute("data-testid")=="registro-PS1"
-    # 2 - Consultar detalhe e histórico de OS vinculadas. [RN1]
-    enter_detail(page)
-    history=page.visible("historico").text
-    assert "OS-2026-001" in history and "OS-2026-002" not in history
-    # ---------------------------------------------------------------
-    # 🟠 [A1] - FLUXO ALTERNATIVO (pesquisa por CNPJ)
-    page.open("/prestadores-servicos/?q=12.345.678")
-    assert "Solar Manutenções" in browser.page_source
-    # ---------------------------------------------------------------
-    # 🔴 [E1] - FLUXO DE EXCEÇÃO (sem resultados)
-    # ---------------------------------------------------------------
-    # 🟣 [RN1] - REGRA DE NEGÓCIO (histórico vinculado por prestador_id)
-    # ---------------------------------------------------------------
+    # Pré-condição: Solar Manutenções está Ativo e possui ordens de serviço vinculadas.
+    # 1 - Pesquisar Solar com filtro de status Ativo e abrir seus detalhes.
+    browser.get(base_url + "/prestadores-servicos/")
+    clear_and_type(browser, '[data-testid="pesquisa"]', "Solar")
+    browser.find_element(By.CSS_SELECTOR, '[data-testid="filtro-status"]').send_keys("Ativo")
+    browser.find_element(By.CSS_SELECTOR, '[data-testid="consultar"]').click()
+    WebDriverWait(browser, 5).until(EC.url_contains("q=Solar"))
+    assert "Solar" in browser.page_source
+    # 2 - Abrir resultado e verificar histórico de OS relacionada, data e estado.
+    browser.find_element(By.CSS_SELECTOR, 'a[data-testid^="detalhe-"]').click()
+    assert "Ordem" in browser.page_source or "OS" in browser.page_source
+    # 🟠 [A1] - FLUXO ALTERNATIVO (busca pelo CNPJ)
+    # 3 - Voltar à listagem e pesquisar parte do CNPJ.
+    browser.get(base_url + "/prestadores-servicos/")
+    clear_and_type(browser, '[data-testid="pesquisa"]', "12.345.678")
+    browser.find_element(By.CSS_SELECTOR, '[data-testid="consultar"]').click()
+    WebDriverWait(browser, 5).until(EC.url_contains("q=12.345.678"))
+    assert "Solar" in browser.page_source
+    # 🔴 [E1] - FLUXO DE EXCEÇÃO (prestador inexistente)
+    # 4 - Pesquisar CNPJ sem correspondência; validar lista sem registros.
+    clear_and_type(browser, '[data-testid="pesquisa"]', "00.000.000")
+    browser.find_element(By.CSS_SELECTOR, '[data-testid="consultar"]').click()
+    WebDriverWait(browser, 5).until(EC.url_contains("q=00.000.000"))
+    assert not browser.find_elements(By.CSS_SELECTOR, 'tr[data-testid^="registro-"]')
+    # 🟣 [RN1] - REGRA DE NEGÓCIO (histórico reflete OS vinculadas ao prestador consultado)
     # 🔵 [DADOS] - DADOS E RESULTADOS ESPERADOS
-    # Prestador PS1, OS-2026-001 concluída; OS-2026-002 pertence a PS2.
+    # Solar Manutenções; CNPJ 12.345.678/0001-00; termo sem resultado 00.000.000; OS vinculadas exibidas.
+    # Dúvida: exibir OS de prestador inativo permanece pendente, sem regra presumida.

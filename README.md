@@ -37,7 +37,7 @@ Os testes Selenium usam Chrome ou Chromium e ChromeDriver compatíveis, pelo Sel
 - `app/routes/`: páginas e operações HTTP por entidade.
 - `app/templates/` e `app/static/`: interface acessível com `data-testid` e `aria-invalid`.
 - `data/seed/`: cooperados, UCs, rateios, operadoras, prestadores e referências de OS fictícios.
-- `functional_tests/`: cenários markdown preservados e testes Selenium por CT.
+- `functional_tests/`: cenários CT001–CT012 documentados como comentários inline nos próprios testes Selenium Python: `functional_tests/unidades_consumidoras/test_rf02004_ct001_manutencao_uc.py`, `functional_tests/unidades_consumidoras/test_rf02004_ct002_validacao_inclusao_uc.py`, `functional_tests/unidades_consumidoras/test_rf02006_ct003_pesquisa_filtragem_rateios_uc.py`, `functional_tests/unidades_consumidoras/test_rf02008_ct004_atualizacao_status_uc.py`, `functional_tests/operadoras_energia/test_rf1_8_ct005_manutencao_operadora.py`, `functional_tests/operadoras_energia/test_rf1_8_ct006_validacao_cnpj_operadora.py`, `functional_tests/operadoras_energia/test_rf1_8_ct007_pesquisa_filtragem_operadora.py`, `functional_tests/operadoras_energia/test_rf1_8_ct008_inativacao_operadora.py`, `functional_tests/prestadores_servicos/test_rf02017_ct009_manutencao_prestador.py`, `functional_tests/prestadores_servicos/test_rf02017_ct010_validacao_cadastro_prestador.py`, `functional_tests/prestadores_servicos/test_rf02017_ct011_pesquisa_historico_prestador.py` e `functional_tests/prestadores_servicos/test_rf02017_ct012_auditoria_status_prestador.py`.
 - `unit_tests/`: domínio, repositório JSON e integração das rotas.
 - `docs/`: contrato, decisões locais, cobertura, rastreabilidade, plano e evidências TDD.
 
