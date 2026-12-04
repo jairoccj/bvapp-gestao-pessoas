@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/jairoccj/Desktop/facul/atividade-testes/bvapp-gestao-pessoas-tests
+configfile: pytest.ini
+testpaths: unit_tests, functional_tests
+collecting ... collected 34 items
+
+unit_tests/test_json_repository.py::test_arquivo_ausente_retorna_lista_vazia PASSED [  2%]
+unit_tests/test_json_repository.py::test_serializa_utf8_sem_escape_ascii PASSED [  5%]
+unit_tests/test_json_repository.py::test_escrita_substitui_arquivo_atomically PASSED [  8%]
+unit_tests/test_json_repository.py::test_json_invalido_levanta_erro_claro PASSED [ 11%]
+unit_tests/test_operadoras_energia.py::test_cnpj_normalizado_unico_e_obrigatorios PASSED [ 14%]
+unit_tests/test_operadoras_energia.py::test_pesquisa_por_nome_cnpj_status_e_auditoria_status PASSED [ 17%]
+unit_tests/test_prestadores_servicos.py::test_campos_obrigatorios_e_cnpj_duplicado PASSED [ 20%]
+unit_tests/test_prestadores_servicos.py::test_pesquisa_por_nome_cnpj_status_e_historico_os_isolado PASSED [ 23%]
+unit_tests/test_prestadores_servicos.py::test_auditoria_edicao_status_e_exclusao_local PASSED [ 26%]
+unit_tests/test_routes.py::test_uc_rejeita_endereco_vazio_sem_persistir PASSED [ 29%]
+unit_tests/test_routes.py::test_uc_bloqueia_cooperado_inativo PASSED     [ 32%]
+unit_tests/test_routes.py::test_uc_cadastro_e_exclusao_logica PASSED     [ 35%]
+unit_tests/test_routes.py::test_uc_atualiza_auditoria_e_alterna_status PASSED [ 38%]
+unit_tests/test_routes.py::test_operadora_rejeita_cnpj_duplicado_formatacao_diferente PASSED [ 41%]
+unit_tests/test_routes.py::test_prestador_aceita_opcionais_e_rejeita_duplicidade PASSED [ 44%]
+unit_tests/test_routes.py::test_detalhe_prestador_mostra_so_as_os_vinculadas PASSED [ 47%]
+unit_tests/test_routes.py::test_edicao_uc_invalida_preserva_registro PASSED [ 50%]
+unit_tests/test_routes.py::test_edicao_operadora_rejeita_cnpj_de_terceiro_e_preserva_dados PASSED [ 52%]
+unit_tests/test_routes.py::test_edicao_prestador_rejeita_cnpj_de_terceiro_e_preserva_dados PASSED [ 55%]
+unit_tests/test_unidades_consumidoras.py::test_validacao_obrigatorios_cooperado_ativo_e_conta_unica PASSED [ 58%]
+unit_tests/test_unidades_consumidoras.py::test_filtros_combinados_e_rateios_isolados PASSED [ 61%]
+unit_tests/test_unidades_consumidoras.py::test_auditoria_edicao_status_e_exclusao_local PASSED [ 64%]
+functional_tests/operadoras_energia/test_rf1_8_ct005_manutencao_operadora.py::test_crud_operadora PASSED [ 67%]
+functional_tests/operadoras_energia/test_rf1_8_ct006_validacao_cnpj_operadora.py::test_validacao_de_operadora PASSED [ 70%]
+functional_tests/operadoras_energia/test_rf1_8_ct007_pesquisa_filtragem_operadora.py::test_pesquisa_e_filtro_operadora PASSED [ 73%]
+functional_tests/operadoras_energia/test_rf1_8_ct008_inativacao_operadora.py::test_inativacao_reativacao_e_auditoria_operadora PASSED [ 76%]
+functional_tests/prestadores_servicos/test_rf02017_ct009_manutencao_prestador.py::test_crud_prestador_com_opcionais PASSED [ 79%]
+functional_tests/prestadores_servicos/test_rf02017_ct010_validacao_cadastro_prestador.py::test_validacao_prestador PASSED [ 82%]
+functional_tests/prestadores_servicos/test_rf02017_ct011_pesquisa_historico_prestador.py::test_pesquisa_status_e_historico_os PASSED [ 85%]
+functional_tests/prestadores_servicos/test_rf02017_ct012_auditoria_status_prestador.py::test_atualizacao_e_status_com_auditoria PASSED [ 88%]
+functional_tests/unidades_consumidoras/test_rf02004_ct001_manutencao_uc.py::test_crud_uc_com_exclusao_logica PASSED [ 91%]
+functional_tests/unidades_consumidoras/test_rf02004_ct002_validacao_inclusao_uc.py::test_validacoes_de_inclusao_uc PASSED [ 94%]
+functional_tests/unidades_consumidoras/test_rf02006_ct003_pesquisa_filtragem_rateios_uc.py::test_filtros_combinados_e_historico_de_rateios PASSED [ 97%]
+functional_tests/unidades_consumidoras/test_rf02008_ct004_atualizacao_status_uc.py::test_edicao_status_e_auditoria_uc PASSED [100%]
+
+============================= 34 passed in 19.60s ==============================
+
+pytest_exit_code=0

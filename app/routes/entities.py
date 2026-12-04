@@ -32,6 +32,14 @@ def current_user():
     return active_user()
 
 
+def find_record(records, record_id):
+    return next((row for row in records if row["id"] == record_id), None)
+
+
+def replace_record(repo, records, record_id, replacement):
+    repo.save([replacement if row["id"] == record_id else row for row in records])
+
+
 def make_blueprint(slug):
     collection, title, domain, fields = CONFIG[slug]
     blueprint = Blueprint(collection, __name__)
@@ -76,7 +84,7 @@ def make_blueprint(slug):
     @blueprint.get("/<record_id>")
     def detail(record_id):
         records = get_repo(collection).load()
-        record = next((row for row in records if row["id"] == record_id), None)
+        record = find_record(records, record_id)
         if not record:
             return "Registro não encontrado", 404
         extra = []
@@ -90,7 +98,7 @@ def make_blueprint(slug):
     def edit(record_id):
         repo = get_repo(collection)
         records = repo.load()
-        record = next((row for row in records if row["id"] == record_id), None)
+        record = find_record(records, record_id)
         if not record:
             return "Registro não encontrado", 404
         references = get_references("cooperados") if slug == "unidades-consumidoras" else []
@@ -106,7 +114,7 @@ def make_blueprint(slug):
             updated = domain.update(record, changes, now_iso(), current_user())
             if slug == "unidades-consumidoras":
                 updated["cooperado_nome"] = next(ref["nome"] for ref in references if str(ref["id"]) == str(updated["cooperado_id"]))
-            repo.save([updated if row["id"] == record_id else row for row in records])
+            replace_record(repo, records, record_id, updated)
             flash("Dados atualizados com sucesso", "success")
             return redirect(url_for(f"{collection}.detail", record_id=record_id))
         return render_template("entities/form.html", title=title, slug=slug, fields=fields, values=values, errors=errors, references=references)
@@ -115,11 +123,11 @@ def make_blueprint(slug):
     def change_status(record_id):
         repo = get_repo(collection)
         records = repo.load()
-        record = next((row for row in records if row["id"] == record_id), None)
+        record = find_record(records, record_id)
         if not record:
             return "Registro não encontrado", 404
         updated = domain.change_status(record, now_iso(), current_user())
-        repo.save([updated if row["id"] == record_id else row for row in records])
+        replace_record(repo, records, record_id, updated)
         flash("Status atualizado com sucesso", "success")
         return redirect(url_for(f"{collection}.detail", record_id=record_id))
 
@@ -127,11 +135,11 @@ def make_blueprint(slug):
     def delete(record_id):
         repo = get_repo(collection)
         records = repo.load()
-        record = next((row for row in records if row["id"] == record_id), None)
+        record = find_record(records, record_id)
         if not record:
             return "Registro não encontrado", 404
         deleted = domain.soft_delete(record, now_iso(), current_user())
-        repo.save([deleted if row["id"] == record_id else row for row in records])
+        replace_record(repo, records, record_id, deleted)
         flash("Registro excluído", "success")
         return redirect(url_for(f"{collection}.index"))
 
